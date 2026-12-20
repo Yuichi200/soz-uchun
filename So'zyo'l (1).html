@@ -1,0 +1,1104 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>So'zyo'l</title>
+<meta name="claude:search" content="Vocabulary flashcard app in Uzbek with spaced repetition. Photograph a book page, Claude reads the words and translates them into one of ten languages, then you memorize them with flashcards, multiple-choice quizzes, daily goal and streak, and an on-the-go mode that reads words aloud. Like Anki or Quizlet with a camera scanner. Navy and gold, ruled-paper flashcards.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one phone-width column with four tabs in a frosted bar at the bottom edge. The ruled-paper flashcard is the single bold object; the navy hero on Home is the second anchor; everything else stays flat rows. */
+:root {
+  --bg: #EDF0F6;
+  --glow: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #E4E9F1;
+  --fg: #0F1B2D;
+  --muted: #5B6B80;
+  --line: #D8DEE8;
+  --rule: rgba(30, 58, 110, .09);
+  --ink: #14305A;
+  --on-ink: #FFFFFF;
+  --gold: #F4C542;
+  --on-gold: #1B1500;
+  --hl: #FFE27A;
+  --hero-a: #1B3F75;
+  --hero-b: #0C1E3C;
+  --good: #14804A;
+  --good-bg: #DDF3E6;
+  --bad: #C2412F;
+  --bad-bg: #FBE3DE;
+  --nav-bg: rgba(255, 255, 255, .84);
+  --shadow: 0 1px 2px rgba(15,27,45,.06), 0 12px 32px rgba(15,27,45,.09);
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A111B; --glow: #16263B; --surface: #131D2A; --surface-2: #1C2A3B; --fg: #E9EFF7; --muted: #95A5B8;
+    --line: #243245; --rule: rgba(160, 190, 240, .07); --ink: #9DBDF2; --on-ink: #08121F; --hl: #6A5400;
+    --hero-a: #234A85; --hero-b: #0F2347; --good: #5FD39A; --good-bg: #13342A; --bad: #FF8E7B; --bad-bg: #3A1D19;
+    --nav-bg: rgba(19, 29, 42, .84); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A111B; --glow: #16263B; --surface: #131D2A; --surface-2: #1C2A3B; --fg: #E9EFF7; --muted: #95A5B8;
+  --line: #243245; --rule: rgba(160, 190, 240, .07); --ink: #9DBDF2; --on-ink: #08121F; --hl: #6A5400;
+  --hero-a: #234A85; --hero-b: #0F2347; --good: #5FD39A; --good-bg: #13342A; --bad: #FF8E7B; --bad-bg: #3A1D19;
+  --nav-bg: rgba(19, 29, 42, .84); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  background: radial-gradient(90% 360px at 50% 0, var(--glow), transparent 75%) no-repeat, var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px calc(104px + env(safe-area-inset-bottom, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -.02em; }
+h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; }
+.brand span { background: linear-gradient(transparent 56%, var(--hl) 56% 92%, transparent 92%); padding: 0 .14em; }
+.tag { color: var(--muted); font-size: .8rem; }
+.top .tag { text-align: right; }
+
+.view { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.lead { color: var(--muted); }
+.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row > * { flex: 1 1 140px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select, input[type="text"] {
+  width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface);
+}
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid transparent;
+  font-weight: 600; text-align: center; background: var(--surface-2); color: var(--fg);
+  transition: transform .08s;
+}
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--ink); color: var(--on-ink); }
+.btn-gold { background: var(--gold); color: var(--on-gold); box-shadow: 0 6px 18px rgba(244,197,66,.28); }
+.btn-ghost { background: var(--surface); border-color: var(--line); }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: .9rem; border-radius: 12px; }
+.btn small { display: block; font-weight: 500; font-size: .72rem; opacity: .75; }
+.btn .stack { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.icon-btn { width: 52px; padding: 0; flex: 0 0 auto; }
+.ico { display: inline-flex; width: 22px; height: 22px; flex: 0 0 auto; }
+.ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: var(--surface-2); gap: 4px; }
+.seg button { min-height: 44px; border: 0; border-radius: 11px; background: transparent; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+.thumbs { display: flex; gap: 8px; overflow-x: auto; }
+.thumbs img { height: 84px; width: auto; border-radius: 10px; border: 1px solid var(--line); flex: 0 0 auto; }
+.status { display: flex; align-items: center; gap: 12px; padding: 14px 0; color: var(--muted); }
+.spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--ink); animation: spin .9s linear infinite; flex: 0 0 auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.note { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: .92rem; }
+.note.err { border-left: 4px solid var(--bad); }
+.note.ok { border-left: 4px solid var(--good); }
+
+/* Home */
+.hero {
+  background: linear-gradient(150deg, var(--hero-a), var(--hero-b)); color: #fff;
+  border-radius: 24px; padding: 20px; display: flex; align-items: center; gap: 18px; box-shadow: var(--shadow); min-width: 0;
+}
+.hero .ring { width: 104px; height: 104px; flex: 0 0 auto; position: relative; }
+.hero .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.hero .ring .pct { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.hero .eyebrow { color: rgba(255,255,255,.7); }
+.hero .num { font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hero .sub { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: rgba(255,255,255,.85); font-size: .92rem; }
+.hero .sub .ico { color: var(--gold); width: 18px; height: 18px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; min-width: 0; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .68rem; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.week { display: flex; align-items: flex-end; gap: 8px; height: 110px; }
+.week .col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; min-width: 0; }
+.week .bar { width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px; background: var(--surface-2); min-height: 4px; }
+.week .bar.on { background: var(--ink); }
+.week .bar.today { background: var(--gold); }
+.week .d { font-size: .7rem; color: var(--muted); font-weight: 600; }
+.week .v { font-size: .68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.results-head h2 { font-size: 1.2rem; }
+.list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.item .txt { flex: 1 1 auto; min-width: 0; }
+.item .w { font-weight: 600; overflow-wrap: anywhere; }
+.item .t { color: var(--muted); overflow-wrap: anywhere; }
+.item .e { color: var(--muted); font-size: .82rem; font-style: italic; overflow-wrap: anywhere; }
+.check { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; flex: 0 0 auto; padding: 0; color: var(--on-ink); }
+.check[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+.check .ico { width: 16px; height: 16px; opacity: 0; }
+.check[aria-pressed="true"] .ico { opacity: 1; }
+.item.pick { cursor: pointer; }
+.item.off .txt { opacity: .5; }
+.pill { font-size: .66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pill.new { background: var(--hl); color: var(--fg); }
+.pill.done { background: var(--good-bg); color: var(--good); }
+.bookrow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 12px 0; min-height: 52px; }
+.bookrow .nm { flex: 1 1 auto; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.bookrow .ct { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9rem; }
+
+/* Study */
+.progress { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--gold); transition: width .2s; }
+.meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.card {
+  min-height: 300px; padding: 22px; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background: repeating-linear-gradient(to bottom, transparent 0 35px, var(--rule) 35px 36px) 0 14px / 100% 100% no-repeat, var(--surface);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px; cursor: pointer; user-select: none;
+}
+.card .lab { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card .face { text-align: center; padding: 8px 0; min-width: 0; }
+.card .big { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 10vw, 3.2rem); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.card .big.hl, .qword.hl { background: linear-gradient(transparent 56%, var(--hl) 56% 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.card .ex { margin-top: 14px; color: var(--muted); font-style: italic; font-size: .95rem; overflow-wrap: anywhere; }
+.card .hint { text-align: center; font-size: .8rem; color: var(--muted); }
+.card.enter { animation: pop .18s ease-out; }
+@keyframes pop { from { transform: translateY(6px); opacity: .6; } to { transform: none; opacity: 1; } }
+.controls { display: flex; gap: 12px; }
+.controls > .btn { flex: 1 1 0; min-width: 0; }
+.controls > .icon-btn { flex: 0 0 52px; }
+.know { color: var(--good); }
+.again { color: var(--bad); }
+.auto-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: .9rem; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.done-box { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 8px; }
+.done-box .big-num { font-family: var(--font-display); font-weight: 800; font-size: 3.4rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+/* Quiz */
+.qcard { padding: 26px 20px; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; background: repeating-linear-gradient(to bottom, transparent 0 35px, var(--rule) 35px 36px) 0 14px / 100% 100% no-repeat, var(--surface); }
+.qword { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { min-height: 56px; padding: 10px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); text-align: left; font-weight: 500; overflow-wrap: anywhere; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--good); background: var(--good-bg); color: var(--good); font-weight: 600; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+
+/* Words */
+.small-btn { width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; display: grid; place-items: center; flex: 0 0 auto; color: var(--muted); }
+.small-btn[aria-pressed="true"] { color: var(--good); }
+details.add { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+details.add summary { min-height: 52px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+details.add .body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+.empty { text-align: center; padding: 36px 8px; display: flex; flex-direction: column; gap: 14px; align-items: center; color: var(--muted); }
+.empty h2 { color: var(--fg); }
+
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--nav-bg); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  border-top: 1px solid var(--line);
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+}
+nav.tabs .in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+nav.tabs button { background: transparent; border: 0; min-height: 58px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .7rem; font-weight: 600; color: var(--muted); min-width: 0; }
+nav.tabs button[aria-current="page"] { color: var(--fg); }
+nav.tabs button[aria-current="page"] .ico { background: var(--gold); color: var(--on-gold); border-radius: 99px; width: 46px; padding: 2px 12px; }
+
+#toast {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 30;
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  max-width: min(92vw, 420px); background: var(--fg); color: var(--bg);
+  padding: 11px 16px; border-radius: 14px; font-size: .92rem; display: flex; gap: 14px; align-items: center; box-shadow: var(--shadow);
+}
+#toast button { background: transparent; border: 0; color: inherit; font-weight: 700; text-decoration: underline; padding: 4px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .card.enter, .spin { animation: none; } .progress i, .btn { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span>So'zyo'l</span></div>
+    <div class="tag">kitobdagi so'zlar, yo'lda yodlash uchun</div>
+  </header>
+  <main id="main" class="view" aria-live="polite"></main>
+</div>
+
+<input id="file-cam" class="vh" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<input id="file-gal" class="vh" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+<input id="file-imp" class="vh" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true">
+
+<nav class="tabs" aria-label="Bo'limlar"><div class="in" id="tabs"></div></nav>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    var p = props || {};
+    Object.keys(p).forEach(function (k) {
+      var v = p[k];
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, "");
+      else if (v !== false && v != null) el.setAttribute(k, v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kids = [].concat(arguments[i]);
+      kids.forEach(function (kid) {
+        if (kid == null || kid === false) return;
+        el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+      });
+    }
+    return el;
+  }
+  var ICONS = {
+    home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',
+    cards: '<rect x="4" y="6" width="13" height="12" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v10"/>',
+    list: '<path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    left: '<path d="M14 6l-6 6 6 6"/>',
+    right: '<path d="M10 6l6 6-6 6"/>',
+    sound: '<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+    play: '<path d="M7 5l12 7-12 7z"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
+    trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    flame: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+    quiz: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.8v.2"/>',
+    download: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',
+    upload: '<path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/>',
+    book: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>'
+  };
+  function icon(name) {
+    var s = h("span", { class: "ico", "aria-hidden": "true" });
+    s.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[name] + "</svg>";
+    return s;
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clip(s, n) { s = String(s == null ? "" : s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n) : s; }
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  /* ---------- data ---------- */
+  var LANGS = [
+    { c: "uz", native: "O'zbekcha", en: "Uzbek", bcp: "uz-UZ" },
+    { c: "ru", native: "Русский", en: "Russian", bcp: "ru-RU" },
+    { c: "en", native: "English", en: "English", bcp: "en-US" },
+    { c: "tr", native: "Türkçe", en: "Turkish", bcp: "tr-TR" },
+    { c: "de", native: "Deutsch", en: "German", bcp: "de-DE" },
+    { c: "fr", native: "Français", en: "French", bcp: "fr-FR" },
+    { c: "es", native: "Español", en: "Spanish", bcp: "es-ES" },
+    { c: "zh", native: "中文", en: "Chinese (Simplified)", bcp: "zh-CN" },
+    { c: "ar", native: "العربية", en: "Arabic", bcp: "ar-SA" },
+    { c: "ko", native: "한국어", en: "Korean", bcp: "ko-KR" }
+  ];
+  function langBy(c) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].c === c) return LANGS[i]; return LANGS[0]; }
+  function langLabel(code) {
+    try {
+      var n = new Intl.DisplayNames(["uz", "en"], { type: "language" }).of(String(code).split("-")[0]);
+      if (n) return n;
+    } catch (e) {}
+    return code || "";
+  }
+
+  /* word: {id,w,t,e,l,tl,b,box,due}  box 0 = new, 1..5 = Leitner boxes (5 = learned) */
+  var DAY = 86400000;
+  var INT = [0, 10 * 60000, DAY, 3 * DAY, 7 * DAY, 21 * DAY];
+  var INT_LABEL = ["hozir", "10 daqiqa", "1 kun", "3 kun", "7 kun", "21 kun"];
+  var KEY = "sozyol-v2", KEY_OLD = "sozyol-v1";
+  var words = [], log = {};
+  var st = { target: "uz", srcLast: "en-US", speed: "normal", shuffle: false, count: 20, goal: 20, scope: "due", mode: "cards", book: "", lastBook: "" };
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify({ words: words, st: st, log: log })); } catch (e) {}
+  }
+  function normalize(w) {
+    if (w.box == null) { w.box = w.known ? 4 : 0; w.due = 0; }
+    delete w.known;
+    if (!w.b) w.b = w.ex ? "Namuna" : "Umumiy";
+    if (typeof w.due !== "number") w.due = 0;
+    return w;
+  }
+  function seedExamples() {
+    var ex = [["journey", "sayohat", "She wrote about her journey."], ["ancient", "qadimiy", ""], ["reluctant", "istamagan", ""],
+      ["improve", "yaxshilamoq", ""], ["whisper", "pichirlamoq", ""], ["borrow", "qarz olmoq", ""]];
+    words = ex.map(function (e) { return normalize({ id: uid(), w: e[0], t: e[1], e: e[2], l: "en-US", tl: "uz-UZ", ex: true }); });
+  }
+  (function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY) || localStorage.getItem(KEY_OLD); } catch (e) {}
+    if (raw) {
+      try {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.words)) words = d.words.map(normalize);
+        if (d && d.st) Object.keys(st).forEach(function (k) { if (d.st[k] != null) st[k] = d.st[k]; });
+        if (d && d.log && typeof d.log === "object") log = d.log;
+        return;
+      } catch (e) {}
+    }
+    seedExamples();
+  })();
+
+  function now() { return Date.now(); }
+  function books() {
+    var m = {}, out = [];
+    words.forEach(function (w) { if (!m[w.b]) { m[w.b] = 1; out.push(w.b); } });
+    return out;
+  }
+  function pool() { return words.filter(function (w) { return !st.book || w.b === st.book; }); }
+  function dueList(list) { var n = now(); return list.filter(function (w) { return w.due <= n; }); }
+  function statusOf(w) { return w.box === 0 ? "new" : w.box >= 4 ? "done" : "learn"; }
+  function grade(w, ok) {
+    if (ok) w.box = w.box === 0 ? 2 : Math.min(5, w.box + 1);
+    else w.box = 1;
+    w.due = now() + INT[w.box];
+    var k = dayKey();
+    log[k] = (log[k] || 0) + 1;
+    persist();
+  }
+  function nextBox(w, ok) { return ok ? (w.box === 0 ? 2 : Math.min(5, w.box + 1)) : 1; }
+  function streak() {
+    var n = 0, d = new Date();
+    if (!(log[dayKey(d)] > 0)) d.setDate(d.getDate() - 1);
+    while (log[dayKey(d)] > 0) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  /* ---------- ask Claude (photo to words) ---------- */
+  var sampleFn = null, imageLimits = null, capsChecked = false, downloadsFn = null;
+  var capsPromise = (async function () {
+    try {
+      if (window.claude && window.claude.use) {
+        sampleFn = await window.claude.use("sample").catch(function () { return null; });
+        downloadsFn = await window.claude.use("downloads").catch(function () { return null; });
+      }
+      if (sampleFn && sampleFn.limits) {
+        var lim = await sampleFn.limits().catch(function () { return null; });
+        imageLimits = lim && lim.images ? lim.images : null;
+      }
+    } catch (e) { sampleFn = null; }
+    capsChecked = true;
+    if (imageLimits && imageLimits.mediaTypes) {
+      var acc = imageLimits.mediaTypes.join(",");
+      document.getElementById("file-cam").accept = acc;
+      document.getElementById("file-gal").accept = acc;
+    }
+    if (st_tab === "scan" && !scan.busy) render();
+    if (st_tab === "words") render();
+  })();
+
+  var scan = { busy: false, thumbs: [], items: [], lang: "", error: "", saved: 0, ctl: null, book: null };
+
+  var ERR = {
+    not_granted: "Claude'dan foydalanishga ruxsat berilmadi. Sahifani yangilab, ruxsat bering.",
+    rate_limited: "Limit tugadi yoki so'rovlar juda tez-tez bo'ldi. Birozdan keyin qayta urinib ko'ring.",
+    image_rejected: "Rasm yaroqsiz yoki juda katta. Boshqa rasm tanlang.",
+    invalid_json: "Javob tushunarsiz chiqdi. Yana bir marta urinib ko'ring.",
+    session_expired: "Qaytadan kiring va yana urinib ko'ring.",
+    refused: "Bu rasm bo'yicha so'z topib bo'lmadi. Boshqa sahifani sinab ko'ring."
+  };
+  var NOAI = "Bu yerda rasmdan so'z topish ishlamayapti. So'zlarni «So'zlar» bo'limida qo'lda qo'shishingiz mumkin.";
+
+  async function analyze(fileList) {
+    await capsPromise;
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var max = imageLimits && imageLimits.maxCount ? imageLimits.maxCount : 3;
+    files = files.slice(0, max);
+    scan.thumbs.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
+    scan.thumbs = files.map(function (f) { try { return URL.createObjectURL(f); } catch (e) { return ""; } }).filter(Boolean);
+    scan.items = []; scan.error = ""; scan.saved = 0; scan.lang = "";
+    if (!sampleFn || !imageLimits) { scan.error = NOAI; render(); return; }
+    var target = langBy(st.target);
+    var prompt =
+      "You are helping a language learner build a flashcard deck. The attached image(s) show a page from a book or a word list.\n" +
+      "Pick useful vocabulary words from the page: single words or short fixed phrases, in dictionary form (infinitive, singular). " +
+      "Skip proper names, numbers and duplicates. At most " + st.count + " items, in the order they appear. " +
+      "If the page is already a vocabulary list with translations, use its words.\n" +
+      "Detect the language of the page. Translate each item into " + target.en + ", choosing the meaning that fits the context.\n" +
+      "Reply with only JSON in this shape:\n" +
+      '{"lang":"<BCP-47 code of the page language, e.g. en-US>","items":[{"w":"word","t":"translation","e":"short example sentence from the page, or empty"}]}\n' +
+      'If the page has no readable text, reply {"lang":"","items":[]}.';
+    scan.busy = true;
+    scan.ctl = new AbortController();
+    render();
+    try {
+      var data = await sampleFn.json(prompt, { images: files, signal: scan.ctl.signal });
+      var arr = data && Array.isArray(data.items) ? data.items : [];
+      var seen = {};
+      scan.items = arr.map(function (i) {
+        return { w: clip(i && i.w, 80), t: clip(i && i.t, 120), e: clip(i && i.e, 140), sel: true };
+      }).filter(function (i) {
+        var k = i.w.toLowerCase();
+        if (!i.w || !i.t || seen[k]) return false;
+        seen[k] = 1; return true;
+      });
+      var lg = data && typeof data.lang === "string" ? data.lang.trim() : "";
+      scan.lang = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(lg) ? lg : "";
+      if (!scan.items.length) scan.error = "Sahifadan so'z topilmadi. Matn aniq ko'ringan, yaxshi yoritilgan rasm oling.";
+    } catch (e) {
+      var code = e && e.code;
+      if (code !== "cancelled") {
+        if (code === "images_unavailable" || code === "sampling_disabled" || code === "not_declared" || code === "capability_disabled" || code === "capability_removed") scan.error = NOAI;
+        else scan.error = ERR[code] || "Xatolik yuz berdi. Qayta urinib ko'ring.";
+      }
+    }
+    scan.busy = false; scan.ctl = null;
+    if (st_tab === "scan") render();
+  }
+
+  function saveScan() {
+    var chosen = scan.items.filter(function (i) { return i.sel; });
+    if (!chosen.length) return;
+    words = words.filter(function (w) { return !w.ex; });
+    var tl = langBy(st.target).bcp;
+    var have = {};
+    words.forEach(function (w) { have[w.w.toLowerCase() + "|" + w.tl] = 1; });
+    var l = scan.lang || st.srcLast;
+    var book = clip(scan.book != null ? scan.book : (st.lastBook || "Kitob 1"), 40) || "Umumiy";
+    var added = 0;
+    chosen.forEach(function (i) {
+      var k = i.w.toLowerCase() + "|" + tl;
+      if (have[k]) return;
+      have[k] = 1; added++;
+      words.push(normalize({ id: uid(), w: i.w, t: i.t, e: i.e, l: l, tl: tl, b: book }));
+    });
+    if (scan.lang) st.srcLast = scan.lang;
+    st.lastBook = book;
+    persist(); deckDirty = true;
+    scan.items = []; scan.saved = added;
+    render();
+  }
+
+  /* ---------- speech ---------- */
+  var canSpeak = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+  function speak(text, lang) {
+    return new Promise(function (res) {
+      if (!canSpeak) return res(false);
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        if (lang) u.lang = lang;
+        u.rate = 0.9;
+        var done = false, t;
+        var fin = function (ok) { if (!done) { done = true; clearTimeout(t); res(ok); } };
+        u.onend = function () { fin(true); };
+        u.onerror = function () { fin(false); };
+        t = setTimeout(function () { fin(false); }, 3000 + text.length * 200);
+        speechSynthesis.speak(u);
+      } catch (e) { res(false); }
+    });
+  }
+  function silence() { try { if (canSpeak) speechSynthesis.cancel(); } catch (e) {} }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ---------- study (cards) ---------- */
+  var deck = [], idx = 0, flipped = false, deckDirty = true, sess = { total: 0, done: 0 };
+  var auto = false, autoTok = 0, wakeLock = null;
+  var cardHost = null, metaHost = null, barHost = null;
+  var GAP = { slow: 2400, normal: 1500, fast: 800 };
+
+  function byId(id) { for (var i = 0; i < words.length; i++) if (words[i].id === id) return words[i]; return null; }
+  function current() { return deck.length ? byId(deck[idx]) : null; }
+  function buildDeck(keepId) {
+    var list = pool();
+    if (st.scope === "due") list = dueList(list).sort(function (a, b) { return a.due - b.due; }).slice(0, 30);
+    var ids = list.map(function (w) { return w.id; });
+    if (st.shuffle) shuffle(ids);
+    deck = ids;
+    idx = keepId && ids.indexOf(keepId) >= 0 ? ids.indexOf(keepId) : 0;
+    flipped = false; deckDirty = false;
+    sess = { total: ids.length, done: 0 };
+  }
+  function step(d) {
+    if (!deck.length) return;
+    idx = (idx + d + deck.length) % deck.length;
+    flipped = false; updateCard(true);
+  }
+  function stopAuto() {
+    autoTok++; auto = false; silence();
+    try { if (wakeLock) wakeLock.release(); } catch (e) {}
+    wakeLock = null;
+  }
+  async function startAuto() {
+    if (!deck.length) return;
+    auto = true; var tok = ++autoTok;
+    try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) { wakeLock = null; }
+    render();
+    var gap = GAP[st.speed] || GAP.normal;
+    while (tok === autoTok) {
+      var w = current();
+      if (!w) break;
+      flipped = false; updateCard(true);
+      var ok1 = await speak(w.w, w.l);
+      if (tok !== autoTok) break;
+      await wait(ok1 ? gap : gap + 1500);
+      if (tok !== autoTok) break;
+      flipped = true; updateCard(false);
+      var ok2 = await speak(w.t, w.tl);
+      if (tok !== autoTok) break;
+      await wait(ok2 ? gap : gap + 1500);
+      if (tok !== autoTok) break;
+      idx = (idx + 1) % deck.length;
+    }
+  }
+  function answer(ok) {
+    var w = current();
+    if (!w) return;
+    grade(w, ok);
+    flipped = false;
+    if (st.scope === "due") {
+      deck.splice(idx, 1);
+      if (ok) sess.done++;
+      else deck.push(w.id);
+      if (idx >= deck.length) idx = 0;
+      if (!deck.length) { render(); return; }
+      updateCard(true);
+    } else step(1);
+  }
+
+  function cardNode(w, anim) {
+    var back = flipped;
+    var face = back
+      ? h("div", { class: "face" }, h("div", { class: "big", dir: "auto", text: w.t }), w.e ? h("p", { class: "ex", dir: "auto", text: w.e }) : null)
+      : h("div", { class: "face" }, h("div", { class: "big hl", dir: "auto", text: w.w }));
+    var tlName = LANGS.filter(function (l) { return l.bcp === w.tl; })[0];
+    var lab = back ? "Tarjima · " + (tlName ? tlName.native : langLabel(w.tl)) : "So'z · " + langLabel(w.l);
+    return h("div", {
+      class: "card" + (anim ? " enter" : ""), role: "button", tabindex: "0",
+      "aria-label": "Kartochkani aylantirish",
+      onclick: function () { flipped = !flipped; updateCard(false); },
+      onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipped = !flipped; updateCard(false); } }
+    },
+      h("div", { class: "lab", text: lab }),
+      face,
+      h("div", { class: "hint", text: back ? "Yana bosing: so'zga qaytish" : "Tarjimani ko'rish uchun bosing" })
+    );
+  }
+  function progressNums() {
+    if (st.scope === "due") return { txt: sess.done + " / " + sess.total, pct: sess.total ? sess.done / sess.total : 0 };
+    return { txt: (idx + 1) + " / " + deck.length, pct: deck.length ? (idx + 1) / deck.length : 0 };
+  }
+  function updateCard(anim) {
+    if (!cardHost || !cardHost.isConnected) return;
+    var w = current();
+    if (!w) return;
+    cardHost.replaceChildren(cardNode(w, anim));
+    var p = progressNums();
+    if (metaHost) metaHost.firstChild.textContent = p.txt;
+    if (barHost) barHost.style.width = (p.pct * 100) + "%";
+    if (gradeHost && gradeHost.isConnected) fillGrade();
+  }
+  var gradeHost = null;
+  function fillGrade() {
+    var w = current();
+    if (!w) return;
+    gradeHost.replaceChildren(
+      h("button", { class: "btn again", type: "button", onclick: function () { stopAuto(); answer(false); } },
+        h("span", { class: "stack" }, "Bilmayman", h("small", { text: INT_LABEL[nextBox(w, false)] + " ichida qayta" }))),
+      h("button", { class: "btn know", type: "button", onclick: function () { stopAuto(); answer(true); } },
+        h("span", { class: "stack" }, "Bilaman", h("small", { text: INT_LABEL[nextBox(w, true)] + " ichida qayta" })))
+    );
+  }
+
+  /* ---------- quiz ---------- */
+  var quiz = null;
+  function startQuiz() {
+    var list = pool();
+    if (list.length < 2) { toast("Test uchun kamida 2 ta so'z kerak."); return; }
+    var order = dueList(list).concat(list.filter(function (w) { return w.due > now(); }));
+    var seen = {}, picked = [];
+    shuffle(order.slice(0, 40)).slice(0, 10).forEach(function (w) { picked.push(w); });
+    var qs = picked.map(function (w) {
+      var others = shuffle(list.filter(function (x) { return x.id !== w.id && x.t.toLowerCase() !== w.t.toLowerCase(); }));
+      var opts = [w.t], used = {}; used[w.t.toLowerCase()] = 1;
+      for (var i = 0; i < others.length && opts.length < 4; i++) {
+        var k = others[i].t.toLowerCase();
+        if (!used[k]) { used[k] = 1; opts.push(others[i].t); }
+      }
+      return { id: w.id, opts: shuffle(opts), ans: w.t };
+    }).filter(function (q) { return q.opts.length >= 2; });
+    if (!qs.length) { toast("Test tuzib bo'lmadi: tarjimalar bir xil."); return; }
+    quiz = { qs: qs, i: 0, score: 0, picked: -1, done: false };
+    st.mode = "quiz"; persist();
+    render();
+  }
+
+  /* ---------- views ---------- */
+  var st_tab = "home";
+  var main = document.getElementById("main");
+
+  function ringNode(p) {
+    var r = 42, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, p)));
+    var box = h("div", { class: "ring" });
+    box.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/>' +
+      '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#F4C542" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/></svg>';
+    box.append(h("div", { class: "pct", text: Math.round(Math.max(0, Math.min(1, p)) * 100) + "%" }));
+    return box;
+  }
+
+  function viewHome() {
+    var v = h("section", { class: "view" });
+    var today = log[dayKey()] || 0, goal = st.goal, sk = streak();
+    var dueAll = dueList(words);
+    var learnedN = words.filter(function (w) { return w.box >= 4; }).length;
+    var newN = words.filter(function (w) { return w.box === 0; }).length;
+
+    v.append(h("div", { class: "hero" },
+      ringNode(today / goal),
+      h("div", { style: "min-width:0" },
+        h("div", { class: "eyebrow", text: "Bugungi maqsad" }),
+        h("div", { class: "num", text: today + " / " + goal }),
+        h("div", { class: "sub" }, icon("flame"), sk > 0 ? sk + " kun ketma-ket" : "Bugun boshlang"))
+    ));
+
+    var go1 = h("button", { class: "btn btn-gold btn-block", type: "button", disabled: !dueAll.length, onclick: function () { st.scope = "due"; st.mode = "cards"; st.book = ""; persist(); go("study"); } },
+      icon("cards"), dueAll.length ? "Takrorlashni boshlash · " + dueAll.length + " ta" : "Bugungi takrorlash tugadi");
+    v.append(go1);
+    v.append(h("div", { class: "row" },
+      h("button", { class: "btn btn-ghost", type: "button", disabled: words.length < 2, onclick: function () { st.book = ""; go("study", true); startQuiz(); } }, icon("quiz"), "Test"),
+      h("button", { class: "btn btn-ghost", type: "button", onclick: function () { go("scan"); } }, icon("camera"), "Yangi so'zlar")
+    ));
+
+    v.append(h("div", { class: "stats" },
+      [[words.length, "Jami"], [newN, "Yangi"], [words.length - newN - learnedN, "O'rganilmoqda"], [learnedN, "Yodlangan"]].map(function (s) {
+        return h("div", { class: "stat" }, h("b", { text: String(s[0]) }), h("span", { text: s[1] }));
+      })));
+
+    // last 7 days
+    var DN = ["Ya", "Du", "Se", "Ch", "Pa", "Ju", "Sh"];
+    var days = [], mx = goal;
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var n = log[dayKey(d)] || 0; if (n > mx) mx = n;
+      days.push({ n: n, d: DN[d.getDay()], today: i === 0 });
+    }
+    v.append(h("div", { class: "section-head" }, h("h3", { text: "So'nggi 7 kun" }), h("span", { class: "tag", text: "takrorlashlar soni" })));
+    v.append(h("div", { class: "week", role: "img", "aria-label": "So'nggi 7 kunlik takrorlashlar" }, days.map(function (x) {
+      return h("div", { class: "col" },
+        h("span", { class: "v", text: x.n ? String(x.n) : "" }),
+        h("div", { class: "bar" + (x.today ? " today" : x.n ? " on" : ""), style: "height:" + Math.max(4, Math.round(x.n / mx * 78)) + "px" }),
+        h("span", { class: "d", text: x.d }));
+    })));
+
+    v.append(h("div", { class: "field" },
+      h("label", { for: "sel-goal", text: "Kunlik maqsad" }),
+      h("select", { id: "sel-goal", onchange: function (e) { st.goal = Number(e.target.value); persist(); render(); } },
+        [10, 20, 30, 50, 100].map(function (n) { return h("option", { value: String(n), text: n + " ta takrorlash", selected: n === st.goal }); }))));
+
+    var bl = books();
+    if (bl.length) {
+      v.append(h("div", { class: "section-head" }, h("h3", { text: "Kitoblar" })));
+      v.append(h("div", {}, bl.map(function (b) {
+        var cnt = words.filter(function (w) { return w.b === b; }).length;
+        var dn = dueList(words.filter(function (w) { return w.b === b; })).length;
+        return h("button", { class: "bookrow", type: "button", onclick: function () { st.book = b; st.scope = "due"; st.mode = "cards"; persist(); go("study"); } },
+          icon("book"), h("span", { class: "nm", text: b }), h("span", { class: "ct", text: dn + " takror · " + cnt + " so'z" }), icon("right"));
+      })));
+    }
+    return v;
+  }
+
+  function viewScan() {
+    var v = h("section", { class: "view" });
+    v.append(
+      h("h2", { text: "Kitob sahifasini suratga oling" }),
+      h("p", { class: "lead", text: "Sahifadagi so'zlar topiladi, tarjima qilinadi va kartochkaga aylanadi." })
+    );
+
+    var tsel = h("select", { id: "sel-target", onchange: function (e) { st.target = e.target.value; persist(); } },
+      LANGS.map(function (l) { return h("option", { value: l.c, text: l.native, selected: l.c === st.target }); }));
+    var csel = h("select", { id: "sel-count", onchange: function (e) { st.count = Number(e.target.value); persist(); } },
+      [10, 20, 30, 50].map(function (n) { return h("option", { value: String(n), text: n + " ta", selected: n === st.count }); }));
+    v.append(h("div", { class: "row" },
+      h("div", { class: "field" }, h("label", { for: "sel-target", text: "Tarjima tili" }), tsel),
+      h("div", { class: "field" }, h("label", { for: "sel-count", text: "So'zlar soni" }), csel)
+    ));
+    var bl = books().filter(function (b) { return b !== "Namuna"; });
+    var bIn = h("input", { id: "book-name", type: "text", list: "book-list", autocomplete: "off", maxlength: "40",
+      value: scan.book != null ? scan.book : (st.lastBook || "Kitob 1"),
+      oninput: function (e) { scan.book = e.target.value; } });
+    v.append(h("div", { class: "field" }, h("label", { for: "book-name", text: "Kitob yoki dars nomi" }), bIn,
+      h("datalist", { id: "book-list" }, bl.map(function (b) { return h("option", { value: b }); }))));
+
+    function pick(id) {
+      return function () {
+        if (capsChecked && (!sampleFn || !imageLimits)) { scan.error = NOAI; render(); return; }
+        document.getElementById(id).click();
+      };
+    }
+    v.append(h("div", { class: "row" },
+      h("button", { class: "btn btn-primary", type: "button", disabled: scan.busy, onclick: pick("file-cam") }, icon("camera"), "Suratga olish"),
+      h("button", { class: "btn btn-ghost", type: "button", disabled: scan.busy, onclick: pick("file-gal") }, icon("image"), "Galereyadan")
+    ));
+
+    if (scan.thumbs.length) v.append(h("div", { class: "thumbs" }, scan.thumbs.map(function (u) { return h("img", { src: u, alt: "Tanlangan sahifa" }); })));
+
+    if (scan.busy) {
+      v.append(h("div", { class: "status" }, h("div", { class: "spin" }),
+        h("div", { style: "flex:1" }, h("div", { text: "Claude sahifani o'qiyapti…" }), h("div", { class: "tag", text: "Odatda 10–40 soniya." })),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: function () { if (scan.ctl) scan.ctl.abort(); } }, "To'xtatish")));
+    }
+    if (scan.error) v.append(h("div", { class: "note err", role: "alert", text: scan.error }));
+
+    if (scan.saved) {
+      v.append(
+        h("div", { class: "note ok", text: scan.saved + " ta so'z saqlandi." }),
+        h("button", { class: "btn btn-gold btn-block", type: "button", onclick: function () { st.scope = "due"; st.mode = "cards"; st.book = ""; persist(); go("study"); } }, icon("cards"), "Yodlashni boshlash")
+      );
+    }
+
+    if (scan.items.length) {
+      var n = scan.items.filter(function (i) { return i.sel; }).length;
+      var allOn = n === scan.items.length;
+      v.append(h("div", { class: "results-head" },
+        h("h2", { text: "Topilgan so'zlar · " + scan.items.length }),
+        h("button", { class: "btn btn-primary btn-sm", type: "button", disabled: !n, onclick: saveScan }, "Saqlash (" + n + ")")
+      ));
+      v.append(h("div", { class: "row", style: "align-items:center" },
+        h("button", { class: "chip", type: "button", style: "flex:0 0 auto", onclick: function () { scan.items.forEach(function (i) { i.sel = !allOn; }); render(); } }, allOn ? "Belgilarni olib tashlash" : "Hammasini belgilash"),
+        scan.lang ? h("span", { class: "tag", style: "flex:1 1 auto", text: "Sahifa tili: " + langLabel(scan.lang) }) : null
+      ));
+      v.append(h("div", { class: "list" }, scan.items.map(function (it) {
+        var chk = h("button", { class: "check", type: "button", "aria-pressed": String(it.sel), "aria-label": it.w + " belgisi" }, icon("check"));
+        var row = h("div", { class: "item pick" + (it.sel ? "" : " off") },
+          chk,
+          h("div", { class: "txt" },
+            h("div", { class: "w", dir: "auto", text: it.w }),
+            h("div", { class: "t", dir: "auto", text: it.t }),
+            it.e ? h("div", { class: "e", dir: "auto", text: it.e }) : null));
+        row.addEventListener("click", function () { it.sel = !it.sel; render(); });
+        return row;
+      })));
+    }
+    return v;
+  }
+
+  function viewQuiz(v) {
+    if (!quiz) { startQuiz(); if (!quiz) { st.mode = "cards"; persist(); return viewStudy(); } }
+    if (quiz.done) {
+      var total = quiz.qs.length;
+      v.append(h("div", { class: "done-box" },
+        h("div", { class: "eyebrow", text: "Natija" }),
+        h("div", { class: "big-num", text: quiz.score + " / " + total }),
+        h("p", { class: "lead", text: quiz.score === total ? "Zo'r, hammasi to'g'ri!" : quiz.score >= total * 0.7 ? "Yaxshi natija. Xato so'zlar tez orada qaytadi." : "Xato so'zlar tez orada qayta chiqadi. Yana urinib ko'ring." }),
+        h("button", { class: "btn btn-gold btn-block", type: "button", onclick: function () { quiz = null; startQuiz(); } }, icon("quiz"), "Yangi test"),
+        h("button", { class: "btn btn-ghost btn-block", type: "button", onclick: function () { st.mode = "cards"; persist(); render(); } }, icon("cards"), "Kartochkalarga qaytish")));
+      return v;
+    }
+    var q = quiz.qs[quiz.i], w = byId(q.id);
+    if (!w) { quiz.i++; if (quiz.i >= quiz.qs.length) quiz.done = true; return viewStudy(); }
+    v.append(
+      h("div", { class: "meta" }, h("span", { text: (quiz.i + 1) + " / " + quiz.qs.length }), h("span", { text: quiz.score + " ta to'g'ri" })),
+      h("div", { class: "progress", "aria-hidden": "true" }, h("i", { style: "width:" + (quiz.i / quiz.qs.length * 100) + "%" })),
+      h("div", { class: "qcard" },
+        h("div", { class: "eyebrow", text: "Tarjimasini toping · " + langLabel(w.l) }),
+        h("div", { class: "qword hl", dir: "auto", text: w.w }),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", disabled: !canSpeak, "aria-label": "Ovozda o'qish", onclick: function () { silence(); speak(w.w, w.l); } }, icon("sound"), "Eshitish"))
+    );
+    var answered = quiz.picked >= 0;
+    v.append(h("div", { class: "opts" }, q.opts.map(function (o, i) {
+      var cls = "opt";
+      if (answered) { if (o === q.ans) cls += " right"; else if (i === quiz.picked) cls += " wrong"; }
+      return h("button", { class: cls, type: "button", dir: "auto", disabled: answered, onclick: function () {
+        quiz.picked = i;
+        var ok = o === q.ans;
+        if (ok) quiz.score++;
+        grade(w, ok); deckDirty = true;
+        render();
+      } }, o);
+    })));
+    if (answered) {
+      var last = quiz.i + 1 >= quiz.qs.length;
+      v.append(h("button", { class: "btn btn-primary btn-block", type: "button", onclick: function () {
+        quiz.picked = -1; quiz.i++;
+        if (quiz.i >= quiz.qs.length) quiz.done = true;
+        render();
+      } }, last ? "Natijani ko'rish" : "Keyingisi", icon("right")));
+    }
+    return v;
+  }
+
+  function viewStudy() {
+    var v = h("section", { class: "view" });
+    if (!words.length) {
+      v.append(h("div", { class: "empty" }, h("h2", { text: "Hali so'z yo'q" }), h("p", { text: "Avval kitob sahifasini suratga oling yoki so'zni qo'lda qo'shing." }),
+        h("button", { class: "btn btn-primary", type: "button", onclick: function () { go("scan"); } }, icon("camera"), "Suratga olish")));
+      return v;
+    }
+    if (st.book && books().indexOf(st.book) < 0) { st.book = ""; deckDirty = true; }
+
+    v.append(h("div", { class: "seg", role: "group", "aria-label": "Rejim" },
+      h("button", { type: "button", "aria-pressed": String(st.mode !== "quiz"), onclick: function () { if (st.mode === "quiz") { st.mode = "cards"; persist(); deckDirty = true; render(); } } }, "Kartochka"),
+      h("button", { type: "button", "aria-pressed": String(st.mode === "quiz"), onclick: function () { if (st.mode !== "quiz") { stopAuto(); quiz = null; startQuiz(); } } }, "Test")));
+
+    if (st.mode === "quiz") return viewQuiz(v);
+
+    var bl = books();
+    if (bl.length > 1) {
+      v.append(h("div", { class: "field" }, h("label", { for: "sel-book", text: "Kitob" }),
+        h("select", { id: "sel-book", onchange: function (e) { st.book = e.target.value; persist(); stopAuto(); deckDirty = true; render(); } },
+          [h("option", { value: "", text: "Hammasi", selected: !st.book })].concat(bl.map(function (b) { return h("option", { value: b, text: b, selected: b === st.book }); })))));
+    }
+    var dueN = dueList(pool()).length;
+    v.append(h("div", { class: "toggles" },
+      h("button", { class: "chip", type: "button", "aria-pressed": String(st.scope === "due"), onclick: function () { st.scope = "due"; persist(); stopAuto(); deckDirty = true; render(); } }, "Bugun · " + dueN),
+      h("button", { class: "chip", type: "button", "aria-pressed": String(st.scope === "all"), onclick: function () { st.scope = "all"; persist(); stopAuto(); deckDirty = true; render(); } }, "Hammasi · " + pool().length),
+      h("button", { class: "chip", type: "button", "aria-pressed": String(st.shuffle), onclick: function () { st.shuffle = !st.shuffle; persist(); stopAuto(); deckDirty = true; render(); } }, "Aralashtirish")
+    ));
+
+    if (deckDirty) buildDeck();
+    if (!deck.length) {
+      var finished = st.scope === "due" && sess.total > 0;
+      v.append(h("div", { class: "done-box" },
+        h("div", { class: "eyebrow", text: finished ? "Tayyor" : "Bo'sh" }),
+        h("h2", { text: finished ? "Bugungi takrorlash tugadi" : "Hozir takrorlanadigan so'z yo'q" }),
+        h("p", { class: "lead", text: finished ? sess.total + " ta so'z takrorlandi. Qolganlari o'z vaqtida qaytadi." : "Yangi so'z qo'shing yoki hamma so'zlarni ko'rib chiqing." }),
+        h("button", { class: "btn btn-gold btn-block", type: "button", disabled: pool().length < 2, onclick: function () { quiz = null; startQuiz(); } }, icon("quiz"), "Test ishlash"),
+        h("button", { class: "btn btn-ghost btn-block", type: "button", onclick: function () { st.scope = "all"; persist(); deckDirty = true; render(); } }, icon("cards"), "Hamma so'zlarni ko'rish")));
+      return v;
+    }
+    if (idx >= deck.length) idx = 0;
+
+    var p = progressNums();
+    metaHost = h("div", { class: "meta" }, h("span", { text: p.txt }), h("span", { text: streak() > 0 ? streak() + " kunlik seriya" : "" }));
+    barHost = h("i", { style: "width:" + (p.pct * 100) + "%" });
+    cardHost = h("div", {});
+    gradeHost = h("div", { class: "controls" });
+    v.append(metaHost, h("div", { class: "progress", "aria-hidden": "true" }, barHost), cardHost);
+    cardHost.append(cardNode(current(), false));
+
+    v.append(h("div", { class: "controls" },
+      h("button", { class: "btn icon-btn", type: "button", "aria-label": "Oldingi", onclick: function () { stopAuto(); render(); step(-1); } }, icon("left")),
+      h("button", { class: "btn icon-btn", type: "button", "aria-label": "Ovozda o'qish", disabled: !canSpeak, onclick: function () {
+        var w = current(); if (!w) return; silence();
+        speak(flipped ? w.t : w.w, flipped ? w.tl : w.l);
+      } }, icon("sound")),
+      h("button", { class: "btn icon-btn", type: "button", "aria-label": "Keyingi", onclick: function () { stopAuto(); render(); step(1); } }, icon("right"))
+    ));
+    v.append(gradeHost);
+    fillGrade();
+
+    var speedSel = h("select", { id: "sel-speed", "aria-label": "Tezlik", onchange: function (e) { st.speed = e.target.value; persist(); } },
+      [["slow", "Sekin"], ["normal", "Oddiy"], ["fast", "Tez"]].map(function (s) { return h("option", { value: s[0], text: s[1], selected: s[0] === st.speed }); }));
+    v.append(h("div", { class: "auto-box" },
+      h("h3", { text: "Yo'lda rejimi" }),
+      h("p", { class: "lead", text: auto ? "So'z va tarjima navbat bilan o'qiladi. Ekranga qarash shart emas." : "Telefon so'zni, keyin tarjimasini ovozda o'qib, o'zi keyingisiga o'tadi." }),
+      h("div", { class: "row" },
+        h("button", { class: "btn " + (auto ? "btn-primary" : "btn-gold"), type: "button", style: "flex:2 1 180px", onclick: function () { if (auto) { stopAuto(); render(); } else startAuto(); } },
+          icon(auto ? "stop" : "play"), auto ? "To'xtatish" : "Boshlash"),
+        h("div", { class: "field", style: "flex:1 1 110px" }, speedSel)
+      ),
+      !canSpeak ? h("p", { class: "tag", text: "Bu brauzerda ovozli o'qish yo'q. So'zlar ovozsiz almashadi." }) : null
+    ));
+    return v;
+  }
+
+  var query = "", wbook = "";
+  var listHost = null, statHost = null;
+  function backupBlock() {
+    return h("details", { class: "add" }, h("summary", {}, icon("download"), "Zaxira nusxa"),
+      h("div", { class: "body" },
+        h("p", { class: "lead", text: "So'zlaringiz shu brauzerda saqlanadi. Boshqa qurilmaga o'tkazish uchun faylga saqlab, u yerda yuklang." }),
+        h("div", { class: "row" },
+          h("button", { class: "btn btn-ghost", type: "button", disabled: !downloadsFn, onclick: exportData }, icon("download"), "Faylga saqlash"),
+          h("button", { class: "btn btn-ghost", type: "button", onclick: function () { document.getElementById("file-imp").click(); } }, icon("upload"), "Fayldan yuklash")),
+        !downloadsFn && capsChecked ? h("p", { class: "tag", text: "Bu yerda faylga saqlash ishlamayapti." }) : null));
+  }
+  async function exportData() {
+    if (!downloadsFn) return;
+    var data = JSON.stringify({ v: 2, words: words, st: st, log: log }, null, 2);
+    try { await downloadsFn.save({ filename: "sozyol-zaxira.json", data: data }); toast("Fayl saqlandi."); }
+    catch (e) {
+      var c = e && e.code;
+      if (c === "declined") return;
+      toast(c === "host_unavailable" ? "Bu ilovada fayl saqlab bo'lmaydi. Brauzerda oching." : "Faylni saqlab bo'lmadi.");
+    }
+  }
+  function importData(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var d = JSON.parse(String(fr.result));
+        if (!d || !Array.isArray(d.words)) throw new Error("bad");
+        var have = {}; words.forEach(function (w) { have[w.id] = 1; });
+        var added = 0;
+        d.words.forEach(function (w) {
+          if (!w || typeof w.w !== "string" || typeof w.t !== "string" || !w.id || have[w.id]) return;
+          words.push(normalize({ id: String(w.id), w: clip(w.w, 80), t: clip(w.t, 120), e: clip(w.e, 140), l: clip(w.l, 12), tl: clip(w.tl, 12), b: clip(w.b, 40), box: Number(w.box) || 0, due: Number(w.due) || 0, ex: false }));
+          have[w.id] = 1; added++;
+        });
+        if (d.log && typeof d.log === "object") Object.keys(d.log).forEach(function (k) { var n = Number(d.log[k]); if (/^\d{4}-\d{2}-\d{2}$/.test(k) && n > (log[k] || 0)) log[k] = n; });
+        persist(); deckDirty = true;
+        toast(added + " ta so'z yuklandi."); render();
+      } catch (e) { toast("Fayl noto'g'ri. Zaxira nusxa faylini tanlang."); }
+    };
+    fr.readAsText(file);
+  }
+
+  function viewWords() {
+    var v = h("section", { class: "view" });
+    v.append(h("h2", { text: "So'zlar" }));
+    statHost = h("p", { class: "lead" });
+    v.append(statHost);
+    if (words.some(function (w) { return w.ex; })) {
+      v.append(h("div", { class: "note" }, "Bular namuna so'zlar. Birinchi marta so'z saqlaganingizda ular o'chadi. ",
+        h("button", { class: "chip", type: "button", style: "margin-top:8px", onclick: function () { words = words.filter(function (w) { return !w.ex; }); persist(); deckDirty = true; render(); } }, "Hozir o'chirish")));
+    }
+
+    var wIn = h("input", { id: "new-w", type: "text", autocomplete: "off", autocapitalize: "off", placeholder: "journey" });
+    var tIn = h("input", { id: "new-t", type: "text", autocomplete: "off", placeholder: "sayohat" });
+    var bIn = h("input", { id: "new-b", type: "text", list: "book-list2", autocomplete: "off", maxlength: "40", value: st.lastBook || "Umumiy" });
+    var addBtn = h("button", { class: "btn btn-primary", type: "button", onclick: function () {
+      var w = clip(wIn.value, 80), t = clip(tIn.value, 120), b = clip(bIn.value, 40) || "Umumiy";
+      if (!w || !t) { toast("So'z va tarjimani yozing."); return; }
+      words = words.filter(function (x) { return !x.ex; });
+      words.push(normalize({ id: uid(), w: w, t: t, e: "", l: st.srcLast, tl: langBy(st.target).bcp, b: b }));
+      st.lastBook = b; persist(); deckDirty = true; wIn.value = ""; tIn.value = ""; wIn.focus();
+      toast("Qo'shildi: " + w); renderList(); renderStat();
+    } }, icon("plus"), "Qo'shish");
+    v.append(h("details", { class: "add" }, h("summary", {}, icon("plus"), "So'zni qo'lda qo'shish"),
+      h("div", { class: "body" },
+        h("div", { class: "field" }, h("label", { for: "new-w", text: "So'z" }), wIn),
+        h("div", { class: "field" }, h("label", { for: "new-t", text: "Tarjima" }), tIn),
+        h("div", { class: "field" }, h("label", { for: "new-b", text: "Kitob" }), bIn,
+          h("datalist", { id: "book-list2" }, books().map(function (b) { return h("option", { value: b }); }))),
+        addBtn)));
+    v.append(backupBlock());
+
+    var q = h("input", { id: "search", type: "text", placeholder: "So'z qidirish", value: query, oninput: function (e) { query = e.target.value; renderList(); } });
+    var bl = books();
+    var row = h("div", { class: "row" }, h("div", { class: "field" }, q));
+    if (bl.length > 1) {
+      row.append(h("div", { class: "field" },
+        h("select", { id: "sel-wbook", "aria-label": "Kitob bo'yicha", onchange: function (e) { wbook = e.target.value; renderList(); } },
+          [h("option", { value: "", text: "Barcha kitoblar", selected: !wbook })].concat(bl.map(function (b) { return h("option", { value: b, text: b, selected: b === wbook }); })))));
+    }
+    v.append(row);
+    listHost = h("div", { class: "list" });
+    v.append(listHost);
+    renderList(); renderStat();
+    return v;
+  }
+  function renderStat() {
+    if (!statHost || !statHost.isConnected) return;
+    var k = words.filter(function (w) { return w.box >= 4; }).length;
+    statHost.textContent = words.length + " ta so'z, shundan " + k + " tasi yodlangan.";
+  }
+  var STAT_TXT = { "new": "Yangi", learn: "O'rganilmoqda", done: "Yodlangan" };
+  function renderList() {
+    if (!listHost || !listHost.isConnected) return;
+    var ql = query.trim().toLowerCase();
+    var shown = words.filter(function (w) {
+      if (wbook && w.b !== wbook) return false;
+      return !ql || w.w.toLowerCase().indexOf(ql) >= 0 || w.t.toLowerCase().indexOf(ql) >= 0;
+    });
+    if (!shown.length) { listHost.replaceChildren(h("p", { class: "lead", style: "padding:16px 0", text: words.length ? "Hech narsa topilmadi." : "Ro'yxat bo'sh." })); return; }
+    listHost.replaceChildren.apply(listHost, shown.slice().reverse().map(function (w) {
+      var s = statusOf(w);
+      var pill = h("span", { class: "pill " + s, text: STAT_TXT[s] });
+      var knownBtn = h("button", { class: "small-btn", type: "button", "aria-pressed": String(w.box >= 4), "aria-label": w.box >= 4 ? "Yodlangan: bekor qilish" : "Yodlangan deb belgilash", onclick: function () {
+        if (w.box >= 4) { w.box = 0; w.due = 0; } else { w.box = 5; w.due = now() + INT[5]; }
+        persist(); deckDirty = true; renderList(); renderStat();
+      } }, icon("check"));
+      var del = h("button", { class: "small-btn", type: "button", "aria-label": "O'chirish: " + w.w, onclick: function () {
+        var pos = words.indexOf(w); if (pos < 0) return;
+        words.splice(pos, 1); persist(); deckDirty = true; renderList(); renderStat();
+        toast("O'chirildi: " + w.w, "Qaytarish", function () { words.splice(Math.min(pos, words.length), 0, w); persist(); deckDirty = true; renderList(); renderStat(); });
+      } }, icon("trash"));
+      return h("div", { class: "item" },
+        h("div", { class: "txt" },
+          h("div", { class: "w", dir: "auto", text: w.w }),
+          h("div", { class: "t", dir: "auto", text: w.t }),
+          h("div", { style: "display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap" }, pill, w.ex ? h("span", { class: "pill", text: "namuna" }) : h("span", { class: "tag", text: w.b }))),
+        knownBtn, del);
+    }));
+  }
+
+  /* ---------- shell ---------- */
+  var toastEl = document.getElementById("toast"), toastTimer = 0;
+  function toast(msg, actLabel, act) {
+    clearTimeout(toastTimer);
+    toastEl.replaceChildren(h("span", { text: msg }));
+    if (actLabel) toastEl.append(h("button", { type: "button", text: actLabel, onclick: function () { toastEl.hidden = true; act(); } }));
+    toastEl.hidden = false;
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 4500);
+  }
+  var TABS = [["home", "Bosh", "home"], ["scan", "Skaner", "camera"], ["study", "Yodlash", "cards"], ["words", "So'zlar", "list"]];
+  function renderTabs() {
+    var box = document.getElementById("tabs");
+    box.replaceChildren.apply(box, TABS.map(function (t) {
+      var b = h("button", { type: "button", onclick: function () { go(t[0]); } }, icon(t[2]), t[1]);
+      if (t[0] === st_tab) b.setAttribute("aria-current", "page");
+      return b;
+    }));
+  }
+  function render() {
+    cardHost = null; metaHost = null; barHost = null; listHost = null; statHost = null; gradeHost = null;
+    var view = st_tab === "home" ? viewHome() : st_tab === "scan" ? viewScan() : st_tab === "study" ? viewStudy() : viewWords();
+    main.replaceChildren(view);
+    renderTabs();
+  }
+  function go(tab, keepQuiz) {
+    if (tab !== st_tab) stopAuto();
+    st_tab = tab;
+    if (tab === "study") { deckDirty = true; if (!keepQuiz && st.mode === "quiz") { quiz = null; } }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function onFiles(e) {
+    var fl = e.target.files;
+    var copy = fl ? Array.prototype.slice.call(fl) : [];
+    e.target.value = "";
+    if (copy.length) analyze(copy);
+  }
+  document.getElementById("file-cam").addEventListener("change", onFiles);
+  document.getElementById("file-gal").addEventListener("change", onFiles);
+  document.getElementById("file-imp").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (f) importData(f);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (st_tab !== "study" || st.mode === "quiz") return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    if (e.key === "ArrowRight") { stopAuto(); render(); step(1); }
+    else if (e.key === "ArrowLeft") { stopAuto(); render(); step(-1); }
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && auto) { stopAuto(); if (st_tab === "study") render(); } });
+
+  if (st.mode === "quiz") st.mode = "cards";
+  render();
+})();
+</script>
+
+</body></html>
